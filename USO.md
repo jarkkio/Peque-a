@@ -1,0 +1,19 @@
+# Pequeña
+
+Abre la página en el navegador y elige **Importar datos** para cargar una libreta compatible o **Empezar en blanco** para crearla. Usa una contraseña larga y única. No hay recuperación de contraseña.
+
+## Búsqueda
+
+Desde Inicio, escribe unas letras sin preocuparte por las mayúsculas o los acentos. La lupa de cada sección, Ctrl + K, ⌘ + K y la tecla / llevan al buscador global. Enter abre la primera coincidencia y Escape limpia la consulta. Puedes filtrar por sección.
+
+- «Qué pedir» muestra las fichas de Sí come y Antojos.
+- «Qué evitar» muestra los alimentos marcados como Evita.
+- «Cumple» busca cumpleaños en todas las secciones.
+
+Las fichas son apuntes personales. Confirma con la persona cualquier restricción, alergia o cambio de preferencias.
+
+## Copias
+
+Los datos se guardan cifrados en el navegador. Al bloquear la libreta se descarta el índice de búsqueda. Para mover los datos, abre **Ajustes y copias**, descarga la copia cifrada e impórtala en otro dispositivo. La importación reemplaza la libreta local. Conserva copias actuales antes de cambiar de navegador, borrar el almacenamiento o usar otro enlace.
+
+Mantén los archivos personales fuera del repositorio público. El archivo inicial que importes permanece en su ubicación original. Las fechas exportadas a un calendario también quedan fuera de la protección de la app.

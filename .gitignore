@@ -1,0 +1,13 @@
+# Datos personales. Solo el código y los recursos genéricos van al repositorio.
+*.json
+*.zip
+*.pdf
+*.ics
+*.csv
+*_chat.txt
+private*
+personal*
+seed*
+*.bak
+.DS_Store
+.env*
