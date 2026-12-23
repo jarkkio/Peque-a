@@ -93,7 +93,7 @@ function home(){
  const pin=list().filter(r=>r.favorite),notes=list().filter(r=>r.kind==='notas').slice(0,3);
  const date=today(),t=duration(book?.since,date);
  return `<section class="hero"><div class="heroMain"><div class="smallTitle">${icon('calendario')}${capitalize(format(date,{weekday:'long',day:'numeric',month:'long'}))}</div><h1><span>${esc(book?.name||'Mi libreta')}</span>${heart}</h1><div class="time">${t?'<strong>'+t+'</strong><span class="dot"></span>Desde el '+format(book.since,{day:'numeric',month:'short',year:'numeric'}):book?'Un lugar para los detalles que importan.':'Abre tus fichas con tu cuenta de ChatGPT.'}</div>${book?search():'<div class="cluster">'+privateLink+btn('import',icon('addfile')+'Importar datos','cta ghost')+'</div>'}</div></section>
- <div aria-live="polite" id="homeResults"></div><div id="board" class="home"><div class="homeLeft">${book&&!list().length?'<div class="well">'+privateLink+'</div>':''}<section><div class="section"><h2>${book?'Siempre a mano':'Crear una libreta local'}</h2>${book?btn('go:favoritos','Ver favoritos','link'):''}</div>
+ <div aria-live="polite" id="homeResults"></div><div id="board" class="home"><div class="homeLeft">${book?'<div class="well">'+privateLink+'</div>':''}<section><div class="section"><h2>${book?'Siempre a mano':'Crear una libreta local'}</h2>${book?btn('go:favoritos','Ver favoritos','link'):''}</div>
  ${!book||pin.length?'<div id="favorites">'+(book?pin.slice(0,4):templates).map(r=>spot(r,!book)).join('')+'</div>':blank('Usa el marcador de una ficha para tenerla aquí.',btn('add:notas','Añadir nota','cta soft'))}</section>
  <section class="noteblock"><div class="section"><h2>Notas</h2>${btn('go:notas','Ver todas','link')}</div><div class="panel entries">${notes.map(r=>entry(r)).join('')||blank('Guarda una idea para su próxima cita.',btn('add:notas','Escribir nota','link'),true)}</div></section></div>
  <aside class="side panel widget">${grid(true)}<div class="up"><div class="row"><h3>Próximas fechas</h3>${btn('go:calendario','Ver todas','link')}</div>${upcoming()}</div></aside></div>`;
@@ -116,7 +116,18 @@ function results(){
  const more=front||view==='favoritos'?'notas':view;
  out.innerHTML=`<div class="section ${front?'noteblock':''}"><h2>${q?'Resultados':view==='favoritos'?'Guardados':'Fichas'} <span class="muted">${shown.length}</span></h2>${q?btn('clear','Limpiar','link'):btn('add:'+more,icon('plus')+'Añadir','link')}</div>${tags}<div class="panel entries catalog">${shown.map(r=>entry(r,r.date?(next(r,today())||r.date):'')).join('')||blank(q?'No encontramos coincidencias. Prueba con otra palabra.':view==='favoritos'?'Usa el marcador para guardar una ficha en favoritos.':'Todavía no hay fichas en esta sección.',q?btn('clear','Borrar búsqueda','link'):btn('add:'+more,'Crear ficha','cta soft'))}</div>`;
 }
+let localMode=false;
+function gateway(){
+ $('tabs').innerHTML='';
+ $('bar').innerHTML='<div class="wrap"><span class="brand"><img src="./assets/lotus.svg" alt="">Pequeña</span>'+ib('settings','menu','Ajustes y copias','circle')+'</div>';
+ const cards=templates.map(r=>`<article class="spot ${r.art}"><div class="openSpot"><span class="topic">${icon(r.kind)}${groups[r.kind]}</span><span class="st">${esc(r.title)}</span><span class="summary">${esc(r.summary)}</span><span class="art ${r.art}"></span></div></article>`).join('');
+ $('main').innerHTML=`<section class="hero"><div class="heroMain"><div class="smallTitle">${icon('calendario')}${capitalize(format(today(),{weekday:'long',day:'numeric',month:'long'}))}</div><h1><span>Mi libreta</span>${heart}</h1><div class="time">Tus fichas en todos tus dispositivos.</div><div class="cluster">${privateLink}</div></div></section>
+ <div class="home"><section><div class="section"><h2>Ideas para recordar</h2></div><div id="favorites">${cards}</div></section>
+ <aside class="panel widget"><h2>Una sola libreta</h2><p class="muted">Entra con tu cuenta de ChatGPT. Lo que guardes en el teléfono también aparecerá en tu computadora.</p><p>Usa la lupa para buscar en todas las secciones o pulsa <strong>+ Añadir</strong> para guardar una ficha.</p></aside></div>
+ <div class="footer">${btn('local','Usar una libreta local sin sincronización','link')}</div>`;
+}
 function render(){
+ if(!raw&&!book&&!localMode){gateway();return}
  if(raw&&!book){locked();return}
  $('bar').innerHTML=`<div class="wrap">${btn('go:inicio','<img src="./assets/lotus.svg" alt="">Pequeña','brand')}<nav class="tabs" aria-label="Secciones">${menu()}</nav><div class="actions">${book&&view!=='inicio'?ib('quick','search','Buscar en todo','circle'):''}${vault?ib('lock','lock','Bloquear','circle'):''}${ib('settings','menu','Ajustes y copias','circle')}${btn('add',icon('plus')+'Añadir','cta')}</div></div>`;
  $('tabs').innerHTML=menu();
@@ -164,13 +175,13 @@ function profile(){
 }
 function settings(){
  const dark=document.documentElement.dataset.theme==='dark';
- show('Ajustes y copias',`<div class="well">${icon('lock')}${vault?'Tus cambios se guardan cifrados en este navegador. La libreta se bloquea tras 10 minutos de inactividad.':book?'Vista inicial privada. Crea tu contraseña al guardar el primer cambio o al exportar.':'Abre una copia o empieza con una libreta nueva. La app no envía tus fichas a GitHub.'}</div>
- <div class="listActions">${privateLink}${book?btn('profile',icon('edit')+'Editar portada'):btn('start',icon('plus')+'Crear libreta')}
- ${btn('import',icon('addfile')+'Importar datos o copia') }
+ show('Ajustes y copias',`<div class="well">${icon('lock')}${vault?'Tus cambios se guardan cifrados en este navegador. La libreta se bloquea tras 10 minutos de inactividad.':book?'Vista inicial privada. Crea tu contraseña al guardar el primer cambio o al exportar.':'La libreta privada guarda en la base de datos. Crear o importar aquí solo afecta a este navegador.'}</div>
+ <div class="listActions">${privateLink}${book?btn('profile',icon('edit')+'Editar portada'):btn('start',icon('plus')+'Crear libreta local')}
+ ${btn('import',icon('addfile')+'Importar copia local') }
  ${book?btn('export',icon('lock')+'Descargar copia cifrada'):''}
  ${btn('tone',icon('moon')+'Modo oscuro<span>'+(dark?'Activado':'Desactivado')+'</span>')}
  ${vault?btn('lock',icon('lock')+'Bloquear ahora'):''}
- </div><p class="muted">No hay sincronización entre navegadores. Descarga una copia antes de cambiar de dispositivo o borrar datos del navegador. Conserva la contraseña. No se puede recuperar.</p>
+ </div><p class="muted">El modo local no se sincroniza. Para guardar en todos tus dispositivos, abre la libreta privada. Descarga una copia antes de cambiar de dispositivo o borrar datos del navegador. Conserva la contraseña. No se puede recuperar.</p>
  ${book?.asof?'<p class="meta">Datos de partida hasta el '+format(book.asof)+'</p>':''}`);
 }
 function download(content,name,mime){
@@ -231,6 +242,7 @@ function start(fn=()=>go('inicio')){setPassword(empty(),fn,true)}
 async function act(x){
  const [op,id]=x.split(':'),r=byId(id);
  switch(op){
+ case 'local':localMode=true;go('inicio');break;
  case 'go': go(id);break;
  case 'close':modal.close();break;
  case 'settings':settings();break;

@@ -1,8 +1,8 @@
 # Pequeña
 
-Elige **Abrir mi libreta privada** para ver las fichas en el sitio reservado al propietario. Los cambios locales en ese sitio y en GitHub Pages se guardan por separado.
+Elige **Abrir mi libreta privada** para ver las fichas en el sitio reservado al propietario. La libreta privada usa la misma base de datos en todos los dispositivos de tu cuenta. La primera vez carga la versión inicial automáticamente. Al volver a la pestaña o cada 30 segundos comprueba si hay cambios. Si estás editando, termina la edición antes de actualizar la vista.
 
-Para trabajar en este navegador, elige **Importar datos** para cargar una libreta compatible o **Ajustes y copias → Crear libreta** para crearla. Usa una contraseña larga y única. No hay recuperación de contraseña.
+Para trabajar por separado, pulsa **Usar una libreta local sin sincronización** y elige **Importar datos** para cargar una libreta compatible o **Ajustes y copias → Crear libreta** para crearla. Usa una contraseña larga y única. No hay recuperación de contraseña.
 
 ## Búsqueda
 
@@ -14,7 +14,7 @@ Desde Inicio, escribe unas letras sin preocuparte por las mayúsculas o los acen
 
 Las fichas son apuntes personales. Confirma con la persona cualquier restricción, alergia o cambio de preferencias.
 
-## Copias
+## Copias del modo local
 
 Los datos se guardan cifrados en el navegador. Al bloquear la libreta se descarta el índice de búsqueda. Para mover los datos, abre **Ajustes y copias**, descarga la copia cifrada e impórtala en otro dispositivo. La importación reemplaza la libreta local. Conserva copias actuales antes de cambiar de navegador, borrar el almacenamiento o usar otro enlace.
 
