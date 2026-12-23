@@ -364,3 +364,5 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:23px 23px 0 0;max
 @media(max-width:369px){.brand img{display:none}.actions{gap:4px}}
 .spot .st{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .modalHead .round{flex-shrink:0}.catalog .grow{min-height:41px}
+
+a.cta.privateLink{color:white;text-decoration:none;text-align:center;background:#963e59}a.cta.privateLink:hover{background:#802c47}

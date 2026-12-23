@@ -1,6 +1,8 @@
 # Pequeña
 
-Abre la página en el navegador y elige **Importar datos** para cargar una libreta compatible o **Empezar en blanco** para crearla. Usa una contraseña larga y única. No hay recuperación de contraseña.
+Elige **Abrir mi libreta privada** para ver las fichas en el sitio reservado al propietario. Los cambios locales en ese sitio y en GitHub Pages se guardan por separado.
+
+Para trabajar en este navegador, elige **Importar datos** para cargar una libreta compatible o **Ajustes y copias → Crear libreta** para crearla. Usa una contraseña larga y única. No hay recuperación de contraseña.
 
 ## Búsqueda
 

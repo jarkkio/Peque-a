@@ -88,11 +88,12 @@ function calendar(){
  const inMonth=events().map(r=>({r,when:next(r,month+'-01')})).filter(a=>a.when.startsWith(month)&&(!selection||selection===a.when)).sort((a,b)=>a.when.localeCompare(b.when));
  return `<div class="monthPage"><div class="panel">${grid(false)}<div class="row calBottom">${btn('today','Hoy','pill')}${btn('add:calendario',icon('plus')+' Añadir fecha','link')}</div></div><div><div class="panel"><div class="section"><h2>${selection?format(selection,{day:'numeric',month:'long'}):'Este mes'}</h2>${selection?btn('allMonth','Ver mes','link'):''}</div>${inMonth.map(x=>entry(x.r,x.when,true)).join('')||blank('Sin fechas guardadas para '+(selection?'este día.':'este mes.'),btn('add:calendario','Añadir fecha','link'),true)}</div><div class="panel up"><h3>Próximas fechas</h3>${upcoming(7)}</div></div></div>`;
 }
+const privateLink='<a href="https://loto-mi-libreta-k9v2.humaneion32.chatgpt.site/" class="cta privateLink" rel="noreferrer">'+icon('lock')+'Abrir mi libreta privada</a>';
 function home(){
  const pin=list().filter(r=>r.favorite),notes=list().filter(r=>r.kind==='notas').slice(0,3);
  const date=today(),t=duration(book?.since,date);
- return `<section class="hero"><div class="heroMain"><div class="smallTitle">${icon('calendario')}${capitalize(format(date,{weekday:'long',day:'numeric',month:'long'}))}</div><h1><span>${esc(book?.name||'Mi libreta')}</span>${heart}</h1><div class="time">${t?'<strong>'+t+'</strong><span class="dot"></span>Desde el '+format(book.since,{day:'numeric',month:'short',year:'numeric'}):book?'Un lugar para los detalles que importan.':'Tus fechas, gustos y notas en un solo lugar.'}</div>${book?search():'<div class="cluster">'+btn('import',icon('addfile')+'Importar datos','cta')+btn('start','Empezar en blanco','cta ghost')+'</div>'}</div></section>
- <div aria-live="polite" id="homeResults"></div><div id="board" class="home"><div class="homeLeft"><section><div class="section"><h2>${book?'Siempre a mano':'Ideas para empezar'}</h2>${book?btn('go:favoritos','Ver favoritos','link'):''}</div>
+ return `<section class="hero"><div class="heroMain"><div class="smallTitle">${icon('calendario')}${capitalize(format(date,{weekday:'long',day:'numeric',month:'long'}))}</div><h1><span>${esc(book?.name||'Mi libreta')}</span>${heart}</h1><div class="time">${t?'<strong>'+t+'</strong><span class="dot"></span>Desde el '+format(book.since,{day:'numeric',month:'short',year:'numeric'}):book?'Un lugar para los detalles que importan.':'Abre tus fichas con tu cuenta de ChatGPT.'}</div>${book?search():'<div class="cluster">'+privateLink+btn('import',icon('addfile')+'Importar datos','cta ghost')+'</div>'}</div></section>
+ <div aria-live="polite" id="homeResults"></div><div id="board" class="home"><div class="homeLeft">${book&&!list().length?'<div class="well">'+privateLink+'</div>':''}<section><div class="section"><h2>${book?'Siempre a mano':'Crear una libreta local'}</h2>${book?btn('go:favoritos','Ver favoritos','link'):''}</div>
  ${!book||pin.length?'<div id="favorites">'+(book?pin.slice(0,4):templates).map(r=>spot(r,!book)).join('')+'</div>':blank('Usa el marcador de una ficha para tenerla aquí.',btn('add:notas','Añadir nota','cta soft'))}</section>
  <section class="noteblock"><div class="section"><h2>Notas</h2>${btn('go:notas','Ver todas','link')}</div><div class="panel entries">${notes.map(r=>entry(r)).join('')||blank('Guarda una idea para su próxima cita.',btn('add:notas','Escribir nota','link'),true)}</div></section></div>
  <aside class="side panel widget">${grid(true)}<div class="up"><div class="row"><h3>Próximas fechas</h3>${btn('go:calendario','Ver todas','link')}</div>${upcoming()}</div></aside></div>`;
@@ -119,7 +120,7 @@ function render(){
  if(raw&&!book){locked();return}
  $('bar').innerHTML=`<div class="wrap">${btn('go:inicio','<img src="./assets/lotus.svg" alt="">Pequeña','brand')}<nav class="tabs" aria-label="Secciones">${menu()}</nav><div class="actions">${book&&view!=='inicio'?ib('quick','search','Buscar en todo','circle'):''}${vault?ib('lock','lock','Bloquear','circle'):''}${ib('settings','menu','Ajustes y copias','circle')}${btn('add',icon('plus')+'Añadir','cta')}</div></div>`;
  $('tabs').innerHTML=menu();
- $('main').innerHTML=(view==='inicio'?home():page())+`<div class="footer">${icon('lock')}${vault?'Libreta cifrada en este navegador':book?'Vista privada · Cambios locales':'Sin datos personales cargados'} · ${btn('settings','Ajustes y copias')}</div>`;
+ $('main').innerHTML=(view==='inicio'?home():page())+`<div class="footer">${icon('lock')}${vault?'Libreta cifrada en este navegador':book?'Vista privada · Cambios locales':'Acceso privado con ChatGPT'} · ${btn('settings','Ajustes y copias')}</div>`;
  if($('query')){$('query').oninput=ev=>{q=ev.target.value.trim();filter='';results()};results()}
 }
 function go(k,dt=''){view=k;filter=q='';selection=dt;month=(dt||today()).slice(0,7);render();window.scrollTo(0,0)}
@@ -164,7 +165,7 @@ function profile(){
 function settings(){
  const dark=document.documentElement.dataset.theme==='dark';
  show('Ajustes y copias',`<div class="well">${icon('lock')}${vault?'Tus cambios se guardan cifrados en este navegador. La libreta se bloquea tras 10 minutos de inactividad.':book?'Vista inicial privada. Crea tu contraseña al guardar el primer cambio o al exportar.':'Abre una copia o empieza con una libreta nueva. La app no envía tus fichas a GitHub.'}</div>
- <div class="listActions">${book?btn('profile',icon('edit')+'Editar portada'):btn('start',icon('plus')+'Crear libreta')}
+ <div class="listActions">${privateLink}${book?btn('profile',icon('edit')+'Editar portada'):btn('start',icon('plus')+'Crear libreta')}
  ${btn('import',icon('addfile')+'Importar datos o copia') }
  ${book?btn('export',icon('lock')+'Descargar copia cifrada'):''}
  ${btn('tone',icon('moon')+'Modo oscuro<span>'+(dark?'Activado':'Desactivado')+'</span>')}
@@ -208,7 +209,7 @@ function lock(){
 }
 function locked(){
  $('bar').innerHTML=$('tabs').innerHTML='';
- $('main').innerHTML=`<div class="panel lockbox"><div class="brand"><img src="./assets/lotus.svg" alt=""></div>${form('unlock','<h1>Pequeña</h1><p class="muted">Tu libreta está bloqueada.</p>'+passwordField(),'Abrir libreta')}<div class="space">${btn('import','Importar otra copia','link')}</div></div>`;
+ $('main').innerHTML=`<div class="panel lockbox"><div class="brand"><img src="./assets/lotus.svg" alt=""></div>${form('unlock','<h1>Pequeña</h1><p class="muted">Tu libreta está bloqueada.</p>'+passwordField(),'Abrir libreta')}<div class="space">${privateLink}</div><div class="space">${btn('import','Importar otra copia','link')}</div></div>`;
  handle('unlock',async f=>{
   const x=await unseal(JSON.parse(raw),f.pass);vault=x.vault;book=x.book;resetIdle();go('inicio')
  });
